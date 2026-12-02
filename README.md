@@ -99,28 +99,58 @@ Book added successfully!
 The following class diagram represents the structure and relationships between the Book, Library, and Main classes.
 
 
-classDiagram
-    class Book {
-        -int id
-        -String title
-        -String author
-        -boolean available
-        +getTitle()
-        +displayBook()
-    }
 
-    class Library {
-        -List~Book~ books
-        +addBook()
-        +displayBooks()
-        +issueBook()
-        +returnBook()
-    }
+@startuml
 
-    class Main {
-        +main(String[] args)
-    }
+class Book {
+- bookId : int
+- title : String
+- author : String
+- available : boolean
 
-    Library "1" o-- "*" Book : manages
-    Main ..> Library : uses
-```
++ Book(bookId : int, title : String, author : String)
++ getBookId() : int
++ getTitle() : String
++ getAuthor() : String
++ isAvailable() : boolean
++ setAvailable(available : boolean) : void
++ getBookDetails() : String
+  }
+
+class Library {
+- books : ArrayList<Book>
+
++ Library()
++ addBook(book : Book) : void
++ issueBook(bookId : int) : boolean
++ returnBook(bookId : int) : boolean
++ displayBooks() : void
+  }
+
+class Main {
++ Main()
++ main(args : String[]) : void
+  }
+
+Library "1" o-- "0..*" Book : manages
+Main ..> Library : creates
+Main ..> Book : creates
+
+@enduml
+
+Relationships explained:
+- Library o-- Book: One library manages multiple books. This is aggregation.
+- Main ..> Library: Main creates a Library object.
+- Main ..> Book: Main creates Book objects.
+
+Usage example:
+
+101 - Red, White & Royal Blue
+102 - Clean Code
+103 - Software Engineering
+
+Issuing Book:
+Red, White & Royal Blue issued successfully.
+
+Returning Book:
+Red, White & Royal Blue returned successfully.
