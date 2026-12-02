@@ -98,7 +98,7 @@ Book added successfully!
 
 The following class diagram represents the structure and relationships between the Book, Library, and Main classes.
 
-```mermaid
+
 classDiagram
     class Book {
         -int id
