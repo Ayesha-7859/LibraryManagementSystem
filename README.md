@@ -98,45 +98,50 @@ Book added successfully!
 
 The following class diagram represents the structure and relationships between the Book, Library, and Main classes.
 
-
-
 @startuml
 
 class Book {
-- bookId : int
-- title : String
-- author : String
-- available : boolean
+- int bookId
+- String title
+- String author
+- boolean available
 
-+ Book(bookId : int, title : String, author : String)
-+ getBookId() : int
-+ getTitle() : String
-+ getAuthor() : String
-+ isAvailable() : boolean
-+ setAvailable(available : boolean) : void
-+ getBookDetails() : String
-  }
+    + Book(int bookId, String title, String author)
+    + int getBookId()
+    + String getTitle()
+    + String getAuthor()
+    + boolean isAvailable()
+    + void setAvailable(boolean available)
+    + String getBookDetails()
+}
 
 class Library {
-- books : ArrayList<Book>
+- ArrayList<Book> books
 
-+ Library()
-+ addBook(book : Book) : void
-+ issueBook(bookId : int) : boolean
-+ returnBook(bookId : int) : boolean
-+ displayBooks() : void
-  }
+    + Library()
+    + void addBook(Book book)
+    + boolean issueBook(int bookId)
+    + boolean returnBook(int bookId)
+    + void displayBooks()
+}
 
 class Main {
 + Main()
-+ main(args : String[]) : void
-  }
++ static void main(String[] args)
+}
 
 Library "1" o-- "0..*" Book : manages
 Main ..> Library : creates
 Main ..> Book : creates
 
 @enduml
+
+## UML Class Diagram
+
+The following UML diagram represents the structure
+and relationships of the Library Management System.
+
+![Library UML Diagram](docs/library-uml.png)
 
 Relationships explained:
 - Library o-- Book: One library manages multiple books. This is aggregation.
